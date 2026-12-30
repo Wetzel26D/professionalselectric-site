@@ -132,7 +132,7 @@ function startEstimateForm() {
         body: JSON.stringify(payload)
       });
       const data = await result.json().catch(() => ({}));
-      if (!result.ok) throw new Error(data.error || 'The request could not be sent. Please call 657-774-5017.');
+      if (!result.ok) throw new Error(data.error || 'The request could not be sent. Please call (949) 787-2799.');
 
       recordSubmission();
       window.peTrack?.('form_success');
@@ -141,7 +141,7 @@ function startEstimateForm() {
       location.assign(`thanks.html?ref=${encodeURIComponent(data.reference || '')}`);
     } catch (error) {
       console.error(error);
-      setStatus(error?.message || 'The request could not be sent. Please call 657-774-5017.', 'error');
+      setStatus(error?.message || 'The request could not be sent. Please call (949) 787-2799.', 'error');
       submitButton.disabled = false;
       submitButton.textContent = 'Try sending again';
       form.setAttribute('aria-busy', 'false');

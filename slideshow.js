@@ -102,7 +102,7 @@
     footer.innerHTML = `<div class="wrap footer-expanded">
       <div class="footer-brand"><img src="logo-primary-v3.png" width="480" height="480" alt="Professionals Electric logo"><p>Residential, commercial, and industrial electrical services across Orange County.</p></div>
       <nav aria-label="Footer navigation"><strong>Company</strong><a href="about.html">About Our Team</a><a href="gallery.html">Project Gallery</a><a href="project-highlights.html">Field Work Highlights</a><a href="service-areas.html">Service Areas</a><a href="contact.html">Request an Estimate</a></nav>
-      <div><strong>Contact</strong><a href="tel:6577745017">657-774-5017</a><a href="sms:6577745017">Text the team</a><a href="mailto:shawn@professionalselectric.com">shawn@professionalselectric.com</a><span>Orange County, California</span><a href="https://www.google.com/maps/search/?api=1&query=Professionals%20Electric%20LLC%20Orange%20County%20CA" target="_blank" rel="noopener">Find Professionals Electric on Google</a></div>
+      <div><strong>Contact</strong><a href="tel:+19497872799">(949) 787-2799</a><a href="sms:+19497872799">Text the team</a><a href="mailto:shawn@professionalselectric.com">shawn@professionalselectric.com</a><span>Orange County, California</span><a href="https://www.google.com/maps/search/?api=1&query=Professionals%20Electric%20LLC%20Orange%20County%20CA" target="_blank" rel="noopener">Find Professionals Electric on Google</a></div>
     </div><div class="wrap footer-bottom"><span>© 2026 Professionals Electric LLC</span><nav aria-label="Legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="accessibility.html">Accessibility</a></nav></div>`;
   }
 

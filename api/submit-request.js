@@ -53,7 +53,7 @@ export default async function handler(request, response) {
   }
 
   if (!withinRateLimit(`submit:${requestIp(request)}`, 8, 15 * 60 * 1000)) {
-    return response.status(429).json({ error: 'Too many requests. Please wait a few minutes or call 657-774-5017.' });
+    return response.status(429).json({ error: 'Too many requests. Please wait a few minutes or call (949) 787-2799.' });
   }
 
   try {
@@ -122,7 +122,7 @@ export default async function handler(request, response) {
       bestContactTime: cleanText(body.bestContactTime, 200),
       serviceArea: cleanText(body.serviceArea, 120),
       termsAccepted: true,
-      termsVersion: '2026-09-03',
+      termsVersion: '2026-12-29',
       photos,
       teamNotification: { status: 'pending' },
       customerConfirmation: { status: email ? 'pending' : 'not-requested' },
@@ -170,7 +170,7 @@ export default async function handler(request, response) {
       };
       await saveLead(lead, true);
       console.error(JSON.stringify({ level: 'error', msg: 'lead_notification_failed', route: '/api/submit-request', requestId: requestId(request), reference: submissionId.slice(0, 8).toUpperCase(), error: lead.teamNotification.error, ms: Date.now() - startedAt }));
-      return response.status(502).json({ error: `Your details were saved as reference ${submissionId.slice(0, 8).toUpperCase()}, but the email notification could not be delivered. Please call 657-774-5017.` });
+      return response.status(502).json({ error: `Your details were saved as reference ${submissionId.slice(0, 8).toUpperCase()}, but the email notification could not be delivered. Please call (949) 787-2799.` });
     }
 
     lead.teamNotification = {
@@ -186,8 +186,8 @@ export default async function handler(request, response) {
         to: [email],
         replyTo: 'shawn@professionalselectric.com',
         subject: `We received your Professionals Electric request — ${reference}`,
-        html: `<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Professionals Electric request received</title></head><body style="margin:0;background:#f4f1e8"><div lang="en" dir="ltr" style="font-family:Arial,sans-serif;max-width:640px;margin:0 auto;padding:20px;color:#191919"><div style="background:#111;border-top:6px solid #d99d27;color:#fff;padding:22px"><h1 style="margin:0;font-size:24px;line-height:1.25">We received your electrical service request.</h1></div><div style="background:#fff;padding:24px"><p style="font-size:16px;line-height:1.6;margin-top:0">Hello ${escapeHtml(name)},</p><p style="font-size:16px;line-height:1.6">The Professionals Electric team received your request and will review the information you provided.</p><h2 style="font-size:19px;margin:24px 0 8px">Request details</h2><p style="font-size:16px;line-height:1.6"><strong>Reference:</strong> ${reference}<br><strong>Service:</strong> ${escapeHtml(service)}</p><p style="font-size:16px;line-height:1.6">If you need to add information, reply to this email or call <a href="tel:6577745017" style="color:#6d4a0b">657-774-5017</a>.</p><p style="font-size:14px;line-height:1.5;color:#555;margin-bottom:0">For active fire, smoke, or immediate danger, contact emergency services first.</p></div></div></body></html>`,
-        text: `Hello ${name},\n\nThe Professionals Electric team received your request and will review the information you provided.\n\nReference: ${reference}\nService: ${service}\n\nTo add information, reply to this email or call 657-774-5017.\n\nFor active fire, smoke, or immediate danger, contact emergency services first.`
+        html: `<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Professionals Electric request received</title></head><body style="margin:0;background:#f4f1e8"><div lang="en" dir="ltr" style="font-family:Arial,sans-serif;max-width:640px;margin:0 auto;padding:20px;color:#191919"><div style="background:#111;border-top:6px solid #d99d27;color:#fff;padding:22px"><h1 style="margin:0;font-size:24px;line-height:1.25">We received your electrical service request.</h1></div><div style="background:#fff;padding:24px"><p style="font-size:16px;line-height:1.6;margin-top:0">Hello ${escapeHtml(name)},</p><p style="font-size:16px;line-height:1.6">The Professionals Electric team received your request and will review the information you provided.</p><h2 style="font-size:19px;margin:24px 0 8px">Request details</h2><p style="font-size:16px;line-height:1.6"><strong>Reference:</strong> ${reference}<br><strong>Service:</strong> ${escapeHtml(service)}</p><p style="font-size:16px;line-height:1.6">If you need to add information, reply to this email or call <a href="tel:+19497872799" style="color:#6d4a0b">(949) 787-2799</a>.</p><p style="font-size:14px;line-height:1.5;color:#555;margin-bottom:0">For active fire, smoke, or immediate danger, contact emergency services first.</p></div></div></body></html>`,
+        text: `Hello ${name},\n\nThe Professionals Electric team received your request and will review the information you provided.\n\nReference: ${reference}\nService: ${service}\n\nTo add information, reply to this email or call (949) 787-2799.\n\nFor active fire, smoke, or immediate danger, contact emergency services first.`
       }, `customer-confirmation/${submissionId}`);
 
       lead.customerConfirmation = customerResult.error
@@ -201,6 +201,6 @@ export default async function handler(request, response) {
     return response.status(200).json({ ok: true, reference: submissionId.slice(0, 8).toUpperCase() });
   } catch (error) {
     console.error(JSON.stringify({ level: 'error', msg: 'lead_submission_failed', route: '/api/submit-request', requestId: requestId(request), error: error?.message || String(error), ms: Date.now() - startedAt }));
-    return response.status(500).json({ error: error?.message || 'The request could not be sent. Please call 657-774-5017.' });
+    return response.status(500).json({ error: error?.message || 'The request could not be sent. Please call (949) 787-2799.' });
   }
 }
